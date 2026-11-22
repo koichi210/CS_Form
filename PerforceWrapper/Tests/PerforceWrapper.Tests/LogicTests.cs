@@ -97,5 +97,110 @@ namespace PerforceWrapper.Tests
             Assert.AreEqual(Logic.TabId.BaseOperation, Logic.GetCurrentTabId(99));
             Assert.AreEqual(Logic.TabId.BaseOperation, Logic.GetCurrentTabId(-1));
         }
+
+        // ------------------------------------------------------------------
+        // IsChangelistUsed / IsLabelNameUsed(共通設定の基準CL・ラベル名を使う操作か)
+        // ------------------------------------------------------------------
+
+        [TestMethod]
+        public void IsChangelistUsed_基本操作は取得の時だけ使う()
+        {
+            Assert.IsTrue(Logic.IsChangelistUsed(Logic.TabId.BaseOperation, getLatestChecked: true));
+            Assert.IsFalse(Logic.IsChangelistUsed(Logic.TabId.BaseOperation, getLatestChecked: false));
+        }
+
+        [TestMethod]
+        public void IsChangelistUsed_ラベル設定では取得の選択に関係なく使う()
+        {
+            Assert.IsTrue(Logic.IsChangelistUsed(Logic.TabId.SetLabel, getLatestChecked: false));
+            Assert.IsTrue(Logic.IsChangelistUsed(Logic.TabId.SetLabel, getLatestChecked: true));
+        }
+
+        [TestMethod]
+        public void IsChangelistUsed_ラベル比較とラベル反映では使わない()
+        {
+            Assert.IsFalse(Logic.IsChangelistUsed(Logic.TabId.DiffLabel, getLatestChecked: true));
+            Assert.IsFalse(Logic.IsChangelistUsed(Logic.TabId.ApplyLabel, getLatestChecked: true));
+        }
+
+        [TestMethod]
+        public void IsLabelNameUsed_ラベル設定とラベル反映だけで使う()
+        {
+            Assert.IsFalse(Logic.IsLabelNameUsed(Logic.TabId.BaseOperation));
+            Assert.IsTrue(Logic.IsLabelNameUsed(Logic.TabId.SetLabel));
+            Assert.IsFalse(Logic.IsLabelNameUsed(Logic.TabId.DiffLabel), "比較はタブの中で比較元・比較先のラベルを指定する");
+            Assert.IsTrue(Logic.IsLabelNameUsed(Logic.TabId.ApplyLabel));
+        }
+
+        // ------------------------------------------------------------------
+        // AddToHistory(ブランチマップの入力候補)
+        // ------------------------------------------------------------------
+
+        [TestMethod]
+        public void AddToHistory_新しい値は先頭に入る()
+        {
+            var result = Logic.AddToHistory(new[] { "a", "b" }, "c", 10);
+
+            CollectionAssert.AreEqual(new[] { "c", "a", "b" }, result);
+        }
+
+        [TestMethod]
+        public void AddToHistory_既にある値は先頭へ移り重複しない()
+        {
+            var result = Logic.AddToHistory(new[] { "a", "b", "c" }, "b", 10);
+
+            CollectionAssert.AreEqual(new[] { "b", "a", "c" }, result);
+        }
+
+        [TestMethod]
+        public void AddToHistory_上限を超えた分は古いもの末尾から捨てる()
+        {
+            var result = Logic.AddToHistory(new[] { "a", "b", "c" }, "d", 3);
+
+            CollectionAssert.AreEqual(new[] { "d", "a", "b" }, result);
+        }
+
+        [TestMethod]
+        public void AddToHistory_空や空白だけの値は足さない()
+        {
+            CollectionAssert.AreEqual(new[] { "a", "b" }, Logic.AddToHistory(new[] { "a", "b" }, "", 10));
+            CollectionAssert.AreEqual(new[] { "a", "b" }, Logic.AddToHistory(new[] { "a", "b" }, "   ", 10));
+            CollectionAssert.AreEqual(new[] { "a", "b" }, Logic.AddToHistory(new[] { "a", "b" }, null, 10));
+        }
+
+        [TestMethod]
+        public void AddToHistory_前後の空白は取り除いてから比べる()
+        {
+            var result = Logic.AddToHistory(new[] { "a", "b" }, " b ", 10);
+
+            CollectionAssert.AreEqual(new[] { "b", "a" }, result);
+        }
+
+        [TestMethod]
+        public void AddToHistory_元の一覧にあった重複や空の項目も取り除く()
+        {
+            var result = Logic.AddToHistory(new[] { "a", "", "a", "b" }, "c", 10);
+
+            CollectionAssert.AreEqual(new[] { "c", "a", "b" }, result);
+        }
+
+        [TestMethod]
+        public void AddToHistory_大文字小文字が違えば別の値として扱う()
+        {
+            // Perforceのサーバーは大文字小文字を区別する設定もあるため、勝手にまとめない
+            var result = Logic.AddToHistory(new[] { "Main_To_Rel" }, "main_to_rel", 10);
+
+            CollectionAssert.AreEqual(new[] { "main_to_rel", "Main_To_Rel" }, result);
+        }
+
+        [TestMethod]
+        public void AddToHistory_元の一覧は書き換えない()
+        {
+            var history = new System.Collections.Generic.List<string> { "a", "b" };
+
+            Logic.AddToHistory(history, "c", 10);
+
+            CollectionAssert.AreEqual(new[] { "a", "b" }, history);
+        }
     }
 }

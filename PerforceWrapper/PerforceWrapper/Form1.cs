@@ -56,6 +56,7 @@ namespace PerforceWrapper
 
             _sr.RegisterItem(this);
             LoadUserData();
+            UpdateControlUI(this, EventArgs.Empty);
         }
 
         // 保存先フォルダの既定設定ファイルとプロファイル一覧を読み込む
@@ -74,18 +75,13 @@ namespace PerforceWrapper
         // パスワード欄(textBox_perforce_password、入力例を出す意味が無い)は対象外
         private void InitializePlaceholders()
         {
-            textBox_so_changelist.PlaceholderText = "例: 12345";
-
-            textBox_sl_label_name.PlaceholderText = "例: REL_1_0";
-            textBox_sl_base_changelist.PlaceholderText = "例: 12345";
+            textBox_common_changelist.PlaceholderText = "例: 12345";
+            textBox_common_label_name.PlaceholderText = "例: REL_1_0";
 
             textBox_dl_src_label_name.PlaceholderText = "例: REL_1_0";
             textBox_dl_src_tree.PlaceholderText = "例: //depot/main/...";
             textBox_dl_dest_label_name.PlaceholderText = "例: REL_1_1";
             textBox_dl_dest_tree.PlaceholderText = "例: //depot/release/...";
-
-            textBox_al_label_name.PlaceholderText = "例: REL_1_0";
-            textBox_al_branch_map.PlaceholderText = "例: main_to_release";
         }
 
         // マウスを乗せた時に出す説明(ツールチップ)。ラベルやボタン名だけでは
@@ -107,15 +103,19 @@ namespace PerforceWrapper
             toolTip.SetToolTip(radioButton_so_menu_restore, "ツリー配下の未サブミットの変更を破棄する(p4 revert)");
             toolTip.SetToolTip(radioButton_so_menu_delete, "ツリー配下のファイルを削除としてマークする(p4 delete)。サブミットはしない");
             toolTip.SetToolTip(radioButton_so_menu_get_latest, "ツリー配下をワークスペースに取得する(p4 sync)");
-            toolTip.SetToolTip(textBox_so_changelist, "取得するチェンジリスト番号。空欄なら最新(#head)を取得する");
-
-            toolTip.SetToolTip(textBox_sl_base_changelist, "ラベルを付けるチェンジリスト番号(p4 tag)。空欄なら最新(#head)に付ける");
+            const String changelistHelp = "チェンジリスト番号。「基本操作」の「取得」では取得する時点、「ラベル設定」ではラベルを付ける時点になる。" +
+                "空欄なら最新(#head)。普段は読み取り専用で、「基準CL：」か欄をダブルクリックすると編集できる";
+            toolTip.SetToolTip(label_common_changelist, changelistHelp);
+            toolTip.SetToolTip(textBox_common_changelist, changelistHelp);
+            const String labelNameHelp = "「ラベル設定」では付けるラベル、「ラベルで反映」では反映元のラベル(空欄なら最新(#head)を反映)。" +
+                "普段は読み取り専用で、「ラベル名：」か欄をダブルクリックすると編集できる";
+            toolTip.SetToolTip(label_common_label_name, labelNameHelp);
+            toolTip.SetToolTip(textBox_common_label_name, labelNameHelp);
 
             toolTip.SetToolTip(textBox_dl_src_tree, "比較するパス。末尾に「...」が無ければ付けて配下全体を比較する");
             toolTip.SetToolTip(textBox_dl_dest_tree, "比較するパス。末尾に「...」が無ければ付けて配下全体を比較する");
 
-            toolTip.SetToolTip(textBox_al_label_name, "反映元として使うラベル。空欄なら最新(#head)を反映する");
-            toolTip.SetToolTip(textBox_al_branch_map, "反映に使うブランチマップ名(-bに渡す)");
+            toolTip.SetToolTip(comboBox_al_branch_map, "反映に使うブランチマップ名(-bに渡す)。例: main_to_release。設定保存の時に候補へ追加される(新しいものが上)");
             toolTip.SetToolTip(radioButton_al_copy, "反映先を反映元と同じ内容にする(p4 copy)");
             toolTip.SetToolTip(radioButton_al_merge, "反映元の変更を統合する(p4 integrate)。resolveは別途行う");
         }
@@ -314,9 +314,76 @@ namespace PerforceWrapper
 
         private void UpdateControlUI(object sender, EventArgs e)
         {
-            // 変更リスト番号は「最新を取得」のときだけ、ツリー指定は「ラベル比較」以外のときだけ入力できる
-            textBox_so_changelist.Enabled = radioButton_so_menu_get_latest.Checked;
-            textBox_tree_list.Enabled = Logic.GetCurrentTabId(tabControl.SelectedIndex) != Logic.TabId.DiffLabel;
+            // 共通設定の基準CL・ラベル名は、今の操作で使う時だけ有効にする(使わない値だと一目で分かるように)。
+            // ツリー指定は「ラベル比較」以外のときだけ入力できる
+            Logic.TabId tabId = Logic.GetCurrentTabId(tabControl.SelectedIndex);
+            SetCommonFieldEnabled(textBox_common_changelist, Logic.IsChangelistUsed(tabId, radioButton_so_menu_get_latest.Checked));
+            SetCommonFieldEnabled(textBox_common_label_name, Logic.IsLabelNameUsed(tabId));
+            textBox_tree_list.Enabled = tabId != Logic.TabId.DiffLabel;
+        }
+
+        // *******************************************************************************
+        // 共通設定の基準CL・ラベル名の編集
+        // 誤って書き換えないよう普段は読み取り専用にしておき、見出し(「基準CL：」「ラベル名：」)か
+        // 欄そのものをダブルクリックした時だけ編集できるようにする。フォーカスが外れるかEnterキーで読み取り専用に戻る
+        internal void BeginEditCommonField(TextBox textBox)
+        {
+            // 今の操作で使わない(無効になっている)欄は編集させない
+            if (!textBox.Enabled)
+            {
+                return;
+            }
+
+            textBox.ReadOnly = false;
+            textBox.Focus();
+            textBox.SelectAll();
+        }
+
+        internal static void EndEditCommonField(TextBox textBox)
+        {
+            textBox.ReadOnly = true;
+        }
+
+        private static void SetCommonFieldEnabled(TextBox textBox, Boolean enabled)
+        {
+            if (!enabled)
+            {
+                EndEditCommonField(textBox);
+            }
+            textBox.Enabled = enabled;
+        }
+
+        private void label_common_changelist_DoubleClick(object sender, EventArgs e)
+        {
+            BeginEditCommonField(textBox_common_changelist);
+        }
+
+        private void label_common_label_name_DoubleClick(object sender, EventArgs e)
+        {
+            BeginEditCommonField(textBox_common_label_name);
+        }
+
+        private void CommonField_DoubleClick(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (textBox.ReadOnly)
+            {
+                BeginEditCommonField(textBox);
+            }
+        }
+
+        private void CommonField_Leave(object sender, EventArgs e)
+        {
+            EndEditCommonField((TextBox)sender);
+        }
+
+        private void CommonField_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                EndEditCommonField((TextBox)sender);
+                e.SuppressKeyPress = true;   // 単一行のTextBoxでEnterを押した時の警告音を鳴らさない
+            }
         }
 
         private void button_execute_Click(object sender, EventArgs e)
@@ -363,7 +430,7 @@ namespace PerforceWrapper
             pf.SetOperatorType(operatorType);
             if (operatorType == Perforce.OperatorType.Sync)
             {
-                pf.SetRevision(textBox_so_changelist.Text);
+                pf.SetRevision(textBox_common_changelist.Text);
             }
             pf.SetTargetTree(textBox_tree_list.Text);
             pf.SetDebugMode(_isDebug);
@@ -378,9 +445,9 @@ namespace PerforceWrapper
                 MessageBox.Show("ツリーが指定されていません");
                 return;
             }
-            if (textBox_sl_label_name.Text == String.Empty)
+            if (textBox_common_label_name.Text == String.Empty)
             {
-                MessageBox.Show("ラベル名が指定されていません");
+                MessageBox.Show("共通設定のラベル名が指定されていません");
                 return;
             }
 
@@ -390,8 +457,8 @@ namespace PerforceWrapper
             // 選択された操作のコマンド生成
             pf.SetOperatorType(Perforce.OperatorType.SetLabel);
             pf.SetTargetTree(textBox_tree_list.Text);
-            pf.SetRevision(textBox_sl_base_changelist.Text);
-            pf.SetLabelName(textBox_sl_label_name.Text);
+            pf.SetRevision(textBox_common_changelist.Text);
+            pf.SetLabelName(textBox_common_label_name.Text);
             pf.SetDebugMode(_isDebug);
 
             Execute(pf, pf.CreateCommandUseTree());
@@ -451,7 +518,7 @@ namespace PerforceWrapper
 
         private void ApplyLabelExecute()
         {
-            if (textBox_al_branch_map.Text == String.Empty)
+            if (comboBox_al_branch_map.Text == String.Empty)
             {
                 MessageBox.Show("ブランチマップが指定されていません");
                 return;
@@ -462,8 +529,8 @@ namespace PerforceWrapper
 
             // 選択された操作のコマンド生成
             pf.SetOperatorType(radioButton_al_merge.Checked ? Perforce.OperatorType.Merge : Perforce.OperatorType.Copy);
-            pf.SetRevision(textBox_al_label_name.Text);
-            pf.SetBranchMapName(textBox_al_branch_map.Text);
+            pf.SetRevision(textBox_common_label_name.Text);
+            pf.SetBranchMapName(comboBox_al_branch_map.Text);
             pf.SetTargetTree(textBox_tree_list.Text);
             pf.SetDebugMode(_isDebug);
 

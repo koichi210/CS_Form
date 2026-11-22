@@ -46,16 +46,15 @@
             this.comboBox_perforce_charset = new StandardTemplate.ComboBoxEx();
             this.label6 = new System.Windows.Forms.Label();
             this.textBox_perforce_password = new StandardTemplate.TextBoxEx();
+            this.label_common_changelist = new System.Windows.Forms.Label();
+            this.textBox_common_changelist = new StandardTemplate.TextBoxEx();
+            this.label_common_label_name = new System.Windows.Forms.Label();
+            this.textBox_common_label_name = new StandardTemplate.TextBoxEx();
             this.backgroundWorker = new System.ComponentModel.BackgroundWorker();
             this.tabControl = new System.Windows.Forms.TabControl();
             this.tabPage_standard_Operation = new System.Windows.Forms.TabPage();
-            this.textBox_so_changelist = new StandardTemplate.TextBoxEx();
-            this.label9 = new System.Windows.Forms.Label();
             this.tabPage_set_label = new System.Windows.Forms.TabPage();
-            this.textBox_sl_base_changelist = new StandardTemplate.TextBoxEx();
-            this.label8 = new System.Windows.Forms.Label();
-            this.textBox_sl_label_name = new StandardTemplate.TextBoxEx();
-            this.label7 = new System.Windows.Forms.Label();
+            this.label_sl_description = new System.Windows.Forms.Label();
             this.tabPage_diff_label = new System.Windows.Forms.TabPage();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.label12 = new System.Windows.Forms.Label();
@@ -68,12 +67,11 @@
             this.textBox_dl_src_label_name = new StandardTemplate.TextBoxEx();
             this.label10 = new System.Windows.Forms.Label();
             this.tabPage_apply_label = new System.Windows.Forms.TabPage();
-            this.textBox_al_label_name = new StandardTemplate.TextBoxEx();
-            this.label15 = new System.Windows.Forms.Label();
+            this.label_al_description = new System.Windows.Forms.Label();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.radioButton_al_merge = new System.Windows.Forms.RadioButton();
             this.radioButton_al_copy = new System.Windows.Forms.RadioButton();
-            this.textBox_al_branch_map = new StandardTemplate.TextBoxEx();
+            this.comboBox_al_branch_map = new StandardTemplate.ComboBoxEx();
             this.label14 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.button_execute = new System.Windows.Forms.Button();
@@ -113,7 +111,7 @@
             this.label3.Location = new System.Drawing.Point(14, 96);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(76, 12);
-            this.label3.TabIndex = 4;
+            this.label3.TabIndex = 6;
             this.label3.Text = "ワークスペース：";
             // 
             // label4
@@ -122,16 +120,16 @@
             this.label4.Location = new System.Drawing.Point(14, 121);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(62, 12);
-            this.label4.TabIndex = 6;
+            this.label4.TabIndex = 8;
             this.label4.Text = "文字コード：";
             // 
             // radioButton_so_menu_restore
             // 
             this.radioButton_so_menu_restore.AutoSize = true;
-            this.radioButton_so_menu_restore.Location = new System.Drawing.Point(14, 100);
+            this.radioButton_so_menu_restore.Location = new System.Drawing.Point(14, 81);
             this.radioButton_so_menu_restore.Name = "radioButton_so_menu_restore";
             this.radioButton_so_menu_restore.Size = new System.Drawing.Size(66, 16);
-            this.radioButton_so_menu_restore.TabIndex = 110;
+            this.radioButton_so_menu_restore.TabIndex = 3;
             this.radioButton_so_menu_restore.Text = "元に戻す";
             this.radioButton_so_menu_restore.UseVisualStyleBackColor = true;
             this.radioButton_so_menu_restore.CheckedChanged += new System.EventHandler(this.UpdateControlUI);
@@ -139,10 +137,10 @@
             // radioButton_so_menu_get_latest
             // 
             this.radioButton_so_menu_get_latest.AutoSize = true;
-            this.radioButton_so_menu_get_latest.Location = new System.Drawing.Point(14, 6);
+            this.radioButton_so_menu_get_latest.Location = new System.Drawing.Point(14, 9);
             this.radioButton_so_menu_get_latest.Name = "radioButton_so_menu_get_latest";
             this.radioButton_so_menu_get_latest.Size = new System.Drawing.Size(47, 16);
-            this.radioButton_so_menu_get_latest.TabIndex = 100;
+            this.radioButton_so_menu_get_latest.TabIndex = 0;
             this.radioButton_so_menu_get_latest.Text = "取得";
             this.radioButton_so_menu_get_latest.UseVisualStyleBackColor = true;
             this.radioButton_so_menu_get_latest.CheckedChanged += new System.EventHandler(this.UpdateControlUI);
@@ -150,10 +148,10 @@
             // radioButton_so_menu_delete
             // 
             this.radioButton_so_menu_delete.AutoSize = true;
-            this.radioButton_so_menu_delete.Location = new System.Drawing.Point(14, 77);
+            this.radioButton_so_menu_delete.Location = new System.Drawing.Point(14, 57);
             this.radioButton_so_menu_delete.Name = "radioButton_so_menu_delete";
             this.radioButton_so_menu_delete.Size = new System.Drawing.Size(47, 16);
-            this.radioButton_so_menu_delete.TabIndex = 103;
+            this.radioButton_so_menu_delete.TabIndex = 2;
             this.radioButton_so_menu_delete.Text = "削除";
             this.radioButton_so_menu_delete.UseVisualStyleBackColor = true;
             this.radioButton_so_menu_delete.CheckedChanged += new System.EventHandler(this.UpdateControlUI);
@@ -161,10 +159,10 @@
             // radioButton_so_menu_checkout
             // 
             this.radioButton_so_menu_checkout.AutoSize = true;
-            this.radioButton_so_menu_checkout.Location = new System.Drawing.Point(14, 53);
+            this.radioButton_so_menu_checkout.Location = new System.Drawing.Point(14, 33);
             this.radioButton_so_menu_checkout.Name = "radioButton_so_menu_checkout";
             this.radioButton_so_menu_checkout.Size = new System.Drawing.Size(80, 16);
-            this.radioButton_so_menu_checkout.TabIndex = 102;
+            this.radioButton_so_menu_checkout.TabIndex = 1;
             this.radioButton_so_menu_checkout.Text = "チェックアウト";
             this.radioButton_so_menu_checkout.UseVisualStyleBackColor = true;
             this.radioButton_so_menu_checkout.CheckedChanged += new System.EventHandler(this.UpdateControlUI);
@@ -234,7 +232,7 @@
             this.comboBox_perforce_user.Name = "comboBox_perforce_user";
             this.comboBox_perforce_user.Size = new System.Drawing.Size(169, 20);
             this.comboBox_perforce_user.Sorted = true;
-            this.comboBox_perforce_user.TabIndex = 2;
+            this.comboBox_perforce_user.TabIndex = 3;
             // 
             // comboBox_perforce_workspace
             // 
@@ -245,7 +243,7 @@
             this.comboBox_perforce_workspace.Name = "comboBox_perforce_workspace";
             this.comboBox_perforce_workspace.Size = new System.Drawing.Size(169, 20);
             this.comboBox_perforce_workspace.Sorted = true;
-            this.comboBox_perforce_workspace.TabIndex = 4;
+            this.comboBox_perforce_workspace.TabIndex = 7;
             // 
             // comboBox_perforce_charset
             // 
@@ -256,7 +254,7 @@
             this.comboBox_perforce_charset.Name = "comboBox_perforce_charset";
             this.comboBox_perforce_charset.Size = new System.Drawing.Size(169, 20);
             this.comboBox_perforce_charset.Sorted = true;
-            this.comboBox_perforce_charset.TabIndex = 5;
+            this.comboBox_perforce_charset.TabIndex = 9;
             // 
             // label6
             // 
@@ -264,7 +262,7 @@
             this.label6.Location = new System.Drawing.Point(14, 71);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(58, 12);
-            this.label6.TabIndex = 10;
+            this.label6.TabIndex = 4;
             this.label6.Text = "パスワード：";
             // 
             // textBox_perforce_password
@@ -275,8 +273,54 @@
             this.textBox_perforce_password.Name = "textBox_perforce_password";
             this.textBox_perforce_password.PasswordChar = '*';
             this.textBox_perforce_password.Size = new System.Drawing.Size(169, 19);
-            this.textBox_perforce_password.TabIndex = 3;
-            // 
+            this.textBox_perforce_password.TabIndex = 5;
+            //
+            // label_common_changelist
+            //
+            this.label_common_changelist.AutoSize = true;
+            this.label_common_changelist.Location = new System.Drawing.Point(14, 146);
+            this.label_common_changelist.Name = "label_common_changelist";
+            this.label_common_changelist.Size = new System.Drawing.Size(49, 12);
+            this.label_common_changelist.TabIndex = 10;
+            this.label_common_changelist.Text = "基準CL：";
+            this.label_common_changelist.DoubleClick += new System.EventHandler(this.label_common_changelist_DoubleClick);
+            //
+            // textBox_common_changelist
+            //
+            this.textBox_common_changelist.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBox_common_changelist.Location = new System.Drawing.Point(91, 143);
+            this.textBox_common_changelist.Name = "textBox_common_changelist";
+            this.textBox_common_changelist.ReadOnly = true;
+            this.textBox_common_changelist.Size = new System.Drawing.Size(169, 19);
+            this.textBox_common_changelist.TabIndex = 11;
+            this.textBox_common_changelist.DoubleClick += new System.EventHandler(this.CommonField_DoubleClick);
+            this.textBox_common_changelist.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CommonField_KeyDown);
+            this.textBox_common_changelist.Leave += new System.EventHandler(this.CommonField_Leave);
+            //
+            // label_common_label_name
+            //
+            this.label_common_label_name.AutoSize = true;
+            this.label_common_label_name.Location = new System.Drawing.Point(14, 171);
+            this.label_common_label_name.Name = "label_common_label_name";
+            this.label_common_label_name.Size = new System.Drawing.Size(51, 12);
+            this.label_common_label_name.TabIndex = 12;
+            this.label_common_label_name.Text = "ラベル名：";
+            this.label_common_label_name.DoubleClick += new System.EventHandler(this.label_common_label_name_DoubleClick);
+            //
+            // textBox_common_label_name
+            //
+            this.textBox_common_label_name.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBox_common_label_name.Location = new System.Drawing.Point(91, 168);
+            this.textBox_common_label_name.Name = "textBox_common_label_name";
+            this.textBox_common_label_name.ReadOnly = true;
+            this.textBox_common_label_name.Size = new System.Drawing.Size(169, 19);
+            this.textBox_common_label_name.TabIndex = 13;
+            this.textBox_common_label_name.DoubleClick += new System.EventHandler(this.CommonField_DoubleClick);
+            this.textBox_common_label_name.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CommonField_KeyDown);
+            this.textBox_common_label_name.Leave += new System.EventHandler(this.CommonField_Leave);
+            //
             // backgroundWorker
             // 
             this.backgroundWorker.DoWork += new System.ComponentModel.DoWorkEventHandler(this.backgroundWorker_DoWork);
@@ -298,10 +342,8 @@
             // 
             // tabPage_standard_Operation
             // 
-            this.tabPage_standard_Operation.Controls.Add(this.textBox_so_changelist);
             this.tabPage_standard_Operation.Controls.Add(this.radioButton_so_menu_restore);
             this.tabPage_standard_Operation.Controls.Add(this.radioButton_so_menu_get_latest);
-            this.tabPage_standard_Operation.Controls.Add(this.label9);
             this.tabPage_standard_Operation.Controls.Add(this.radioButton_so_menu_checkout);
             this.tabPage_standard_Operation.Controls.Add(this.radioButton_so_menu_delete);
             this.tabPage_standard_Operation.Location = new System.Drawing.Point(4, 22);
@@ -311,31 +353,10 @@
             this.tabPage_standard_Operation.TabIndex = 0;
             this.tabPage_standard_Operation.Text = "基本操作";
             this.tabPage_standard_Operation.UseVisualStyleBackColor = true;
-            // 
-            // textBox_so_changelist
-            // 
-            this.textBox_so_changelist.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox_so_changelist.Location = new System.Drawing.Point(87, 24);
-            this.textBox_so_changelist.Name = "textBox_so_changelist";
-            this.textBox_so_changelist.Size = new System.Drawing.Size(96, 19);
-            this.textBox_so_changelist.TabIndex = 101;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(32, 27);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(49, 12);
-            this.label9.TabIndex = 201;
-            this.label9.Text = "基準CL：";
-            // 
+            //
             // tabPage_set_label
-            // 
-            this.tabPage_set_label.Controls.Add(this.textBox_sl_base_changelist);
-            this.tabPage_set_label.Controls.Add(this.label8);
-            this.tabPage_set_label.Controls.Add(this.textBox_sl_label_name);
-            this.tabPage_set_label.Controls.Add(this.label7);
+            //
+            this.tabPage_set_label.Controls.Add(this.label_sl_description);
             this.tabPage_set_label.Location = new System.Drawing.Point(4, 22);
             this.tabPage_set_label.Name = "tabPage_set_label";
             this.tabPage_set_label.Padding = new System.Windows.Forms.Padding(3);
@@ -343,43 +364,17 @@
             this.tabPage_set_label.TabIndex = 1;
             this.tabPage_set_label.Text = "ラベル設定";
             this.tabPage_set_label.UseVisualStyleBackColor = true;
-            // 
-            // textBox_sl_base_changelist
-            // 
-            this.textBox_sl_base_changelist.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            // label_sl_description
+            //
+            this.label_sl_description.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox_sl_base_changelist.Location = new System.Drawing.Point(16, 65);
-            this.textBox_sl_base_changelist.Name = "textBox_sl_base_changelist";
-            this.textBox_sl_base_changelist.Size = new System.Drawing.Size(167, 19);
-            this.textBox_sl_base_changelist.TabIndex = 3;
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(14, 50);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(49, 12);
-            this.label8.TabIndex = 2;
-            this.label8.Text = "基準CL：";
-            // 
-            // textBox_sl_label_name
-            // 
-            this.textBox_sl_label_name.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox_sl_label_name.Location = new System.Drawing.Point(16, 24);
-            this.textBox_sl_label_name.Name = "textBox_sl_label_name";
-            this.textBox_sl_label_name.Size = new System.Drawing.Size(167, 19);
-            this.textBox_sl_label_name.TabIndex = 1;
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(14, 9);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(51, 12);
-            this.label7.TabIndex = 0;
-            this.label7.Text = "ラベル名：";
-            // 
+            this.label_sl_description.Location = new System.Drawing.Point(14, 9);
+            this.label_sl_description.Name = "label_sl_description";
+            this.label_sl_description.Size = new System.Drawing.Size(169, 96);
+            this.label_sl_description.TabIndex = 0;
+            this.label_sl_description.Text = "共通設定の「ラベル名」のラベルを、ツリーの「基準CL」時点のファイルに付けます。\r\n\r\n基準CLが空欄なら最新(#head)に付けます。";
+            //
             // tabPage_diff_label
             // 
             this.tabPage_diff_label.Controls.Add(this.groupBox3);
@@ -388,7 +383,7 @@
             this.tabPage_diff_label.Name = "tabPage_diff_label";
             this.tabPage_diff_label.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage_diff_label.Size = new System.Drawing.Size(195, 178);
-            this.tabPage_diff_label.TabIndex = 3;
+            this.tabPage_diff_label.TabIndex = 2;
             this.tabPage_diff_label.Text = "ラベルで比較";
             this.tabPage_diff_label.UseVisualStyleBackColor = true;
             // 
@@ -496,47 +491,38 @@
             // 
             // tabPage_apply_label
             // 
-            this.tabPage_apply_label.Controls.Add(this.textBox_al_label_name);
-            this.tabPage_apply_label.Controls.Add(this.label15);
+            this.tabPage_apply_label.Controls.Add(this.label_al_description);
             this.tabPage_apply_label.Controls.Add(this.groupBox4);
-            this.tabPage_apply_label.Controls.Add(this.textBox_al_branch_map);
+            this.tabPage_apply_label.Controls.Add(this.comboBox_al_branch_map);
             this.tabPage_apply_label.Controls.Add(this.label14);
             this.tabPage_apply_label.Location = new System.Drawing.Point(4, 22);
             this.tabPage_apply_label.Name = "tabPage_apply_label";
             this.tabPage_apply_label.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage_apply_label.Size = new System.Drawing.Size(195, 178);
-            this.tabPage_apply_label.TabIndex = 2;
+            this.tabPage_apply_label.TabIndex = 3;
             this.tabPage_apply_label.Text = "ラベルで反映";
             this.tabPage_apply_label.UseVisualStyleBackColor = true;
-            // 
-            // textBox_al_label_name
-            // 
-            this.textBox_al_label_name.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            // label_al_description
+            //
+            this.label_al_description.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox_al_label_name.Location = new System.Drawing.Point(16, 24);
-            this.textBox_al_label_name.Name = "textBox_al_label_name";
-            this.textBox_al_label_name.Size = new System.Drawing.Size(167, 19);
-            this.textBox_al_label_name.TabIndex = 2;
-            // 
-            // label15
-            // 
-            this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(14, 9);
-            this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(51, 12);
-            this.label15.TabIndex = 1;
-            this.label15.Text = "ラベル名：";
-            // 
+            this.label_al_description.Location = new System.Drawing.Point(14, 134);
+            this.label_al_description.Name = "label_al_description";
+            this.label_al_description.Size = new System.Drawing.Size(169, 36);
+            this.label_al_description.TabIndex = 3;
+            this.label_al_description.Text = "反映元は共通設定の「ラベル名」(空欄なら最新)";
+            //
             // groupBox4
-            // 
-            this.groupBox4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            //
+            this.groupBox4.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.groupBox4.Controls.Add(this.radioButton_al_merge);
             this.groupBox4.Controls.Add(this.radioButton_al_copy);
-            this.groupBox4.Location = new System.Drawing.Point(16, 93);
+            this.groupBox4.Location = new System.Drawing.Point(16, 52);
             this.groupBox4.Name = "groupBox4";
             this.groupBox4.Size = new System.Drawing.Size(167, 74);
-            this.groupBox4.TabIndex = 5;
+            this.groupBox4.TabIndex = 2;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "反映";
             // 
@@ -562,26 +548,31 @@
             this.radioButton_al_copy.Text = "コピー";
             this.radioButton_al_copy.UseVisualStyleBackColor = true;
             // 
-            // textBox_al_branch_map
-            // 
-            this.textBox_al_branch_map.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            // comboBox_al_branch_map
+            //
+            this.comboBox_al_branch_map.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBox_al_branch_map.Location = new System.Drawing.Point(16, 65);
-            this.textBox_al_branch_map.Name = "textBox_al_branch_map";
-            this.textBox_al_branch_map.Size = new System.Drawing.Size(167, 19);
-            this.textBox_al_branch_map.TabIndex = 4;
-            // 
+            this.comboBox_al_branch_map.FormattingEnabled = true;
+            this.comboBox_al_branch_map.Location = new System.Drawing.Point(16, 24);
+            this.comboBox_al_branch_map.Name = "comboBox_al_branch_map";
+            this.comboBox_al_branch_map.Size = new System.Drawing.Size(167, 20);
+            this.comboBox_al_branch_map.TabIndex = 1;
+            //
             // label14
-            // 
+            //
             this.label14.AutoSize = true;
-            this.label14.Location = new System.Drawing.Point(14, 50);
+            this.label14.Location = new System.Drawing.Point(14, 9);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(83, 12);
-            this.label14.TabIndex = 3;
+            this.label14.TabIndex = 0;
             this.label14.Text = "ブランチマップ名：";
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.textBox_common_label_name);
+            this.groupBox1.Controls.Add(this.label_common_label_name);
+            this.groupBox1.Controls.Add(this.textBox_common_changelist);
+            this.groupBox1.Controls.Add(this.label_common_changelist);
             this.groupBox1.Controls.Add(this.comboBox_perforce_charset);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Controls.Add(this.textBox_perforce_password);
@@ -680,13 +671,8 @@
         private System.Windows.Forms.TabPage tabPage_standard_Operation;
         private System.Windows.Forms.TabPage tabPage_set_label;
         private System.Windows.Forms.TabPage tabPage_apply_label;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TabPage tabPage_diff_label;
-        public StandardTemplate.TextBoxEx textBox_sl_base_changelist;
-        public StandardTemplate.TextBoxEx textBox_sl_label_name;
-        public StandardTemplate.TextBoxEx textBox_so_changelist;
-        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label label_sl_description;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button button_execute;
         public StandardTemplate.TextBoxEx textBox_dl_src_tree;
@@ -699,14 +685,17 @@
         public StandardTemplate.TextBoxEx textBox_dl_dest_tree;
         public StandardTemplate.TextBoxEx textBox_dl_dest_label_name;
         private System.Windows.Forms.Label label13;
-        public StandardTemplate.TextBoxEx textBox_al_branch_map;
+        public StandardTemplate.ComboBoxEx comboBox_al_branch_map;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.GroupBox groupBox4;
         public System.Windows.Forms.RadioButton radioButton_al_merge;
         public System.Windows.Forms.RadioButton radioButton_al_copy;
-        public StandardTemplate.TextBoxEx textBox_al_label_name;
-        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label label_al_description;
         private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Label label_common_changelist;
+        public StandardTemplate.TextBoxEx textBox_common_changelist;
+        private System.Windows.Forms.Label label_common_label_name;
+        public StandardTemplate.TextBoxEx textBox_common_label_name;
     }
 }
 
