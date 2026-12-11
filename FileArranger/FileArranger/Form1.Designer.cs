@@ -467,12 +467,12 @@
             // 
             this.rd_comboBox_AddTitlePostWord.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.rd_comboBox_AddTitlePostWord.FormattingEnabled = true;
-            this.rd_comboBox_AddTitlePostWord.Location = new System.Drawing.Point(697, 158);
+            this.rd_comboBox_AddTitlePostWord.Location = new System.Drawing.Point(576, 126);
             this.rd_comboBox_AddTitlePostWord.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_comboBox_AddTitlePostWord.Name = "rd_comboBox_AddTitlePostWord";
-            this.rd_comboBox_AddTitlePostWord.Size = new System.Drawing.Size(117, 26);
+            this.rd_comboBox_AddTitlePostWord.Size = new System.Drawing.Size(100, 26);
             this.rd_comboBox_AddTitlePostWord.Sorted = true;
-            this.rd_comboBox_AddTitlePostWord.TabIndex = 16;
+            this.rd_comboBox_AddTitlePostWord.TabIndex = 12;
             this.rd_comboBox_AddTitlePostWord.TextChanged += new System.EventHandler(this.rd_RenameSetting_TextChanged);
             this.rd_comboBox_AddTitlePostWord.KeyDown += new System.Windows.Forms.KeyEventHandler(this.rd_RenameInput_KeyDown);
             // 
@@ -491,7 +491,7 @@
             // 
             this.rd_label_SelectNum.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.rd_label_SelectNum.AutoSize = true;
-            this.rd_label_SelectNum.Location = new System.Drawing.Point(30, 825);
+            this.rd_label_SelectNum.Location = new System.Drawing.Point(200, 815);
             this.rd_label_SelectNum.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.rd_label_SelectNum.Name = "rd_label_SelectNum";
             this.rd_label_SelectNum.Size = new System.Drawing.Size(71, 18);
@@ -502,28 +502,29 @@
             // 
             this.label21.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label21.AutoSize = true;
-            this.label21.Location = new System.Drawing.Point(320, 130);
+            this.label21.Location = new System.Drawing.Point(33, 130);
             this.label21.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(100, 18);
+            this.label21.Size = new System.Drawing.Size(67, 18);
             this.label21.TabIndex = 7;
-            this.label21.Text = "区切り文字：";
+            this.label21.Text = "区切り：";
             // 
             // rd_textBox_SplitWord3
             // 
             this.rd_textBox_SplitWord3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.rd_textBox_SplitWord3.Location = new System.Drawing.Point(435, 126);
+            this.rd_textBox_SplitWord3.Location = new System.Drawing.Point(105, 126);
             this.rd_textBox_SplitWord3.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_textBox_SplitWord3.Name = "rd_textBox_SplitWord3";
-            this.rd_textBox_SplitWord3.Size = new System.Drawing.Size(104, 25);
+            this.rd_textBox_SplitWord3.Size = new System.Drawing.Size(70, 25);
             this.rd_textBox_SplitWord3.TabIndex = 8;
             this.rd_textBox_SplitWord3.TextChanged += new System.EventHandler(this.rd_RenameSetting_TextChanged);
             this.rd_textBox_SplitWord3.KeyDown += new System.Windows.Forms.KeyEventHandler(this.rd_RenameInput_KeyDown);
             // 
             // rd_checkBox_FileOpen
             // 
+            this.rd_checkBox_FileOpen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.rd_checkBox_FileOpen.AutoSize = true;
-            this.rd_checkBox_FileOpen.Location = new System.Drawing.Point(37, 200);
+            this.rd_checkBox_FileOpen.Location = new System.Drawing.Point(780, 160);
             this.rd_checkBox_FileOpen.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_checkBox_FileOpen.Name = "rd_checkBox_FileOpen";
             this.rd_checkBox_FileOpen.Size = new System.Drawing.Size(247, 22);
@@ -535,21 +536,21 @@
             // 
             this.label20.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label20.AutoSize = true;
-            this.label20.Location = new System.Drawing.Point(837, 162);
+            this.label20.Location = new System.Drawing.Point(894, 130);
             this.label20.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label20.Name = "label20";
-            this.label20.Size = new System.Drawing.Size(122, 18);
-            this.label20.TabIndex = 17;
-            this.label20.Text = "番号の検索長：";
+            this.label20.Size = new System.Drawing.Size(67, 18);
+            this.label20.TabIndex = 15;
+            this.label20.Text = "検索長：";
             // 
             // rd_textBox_SearchTitleLength
             // 
             this.rd_textBox_SearchTitleLength.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.rd_textBox_SearchTitleLength.Location = new System.Drawing.Point(977, 158);
+            this.rd_textBox_SearchTitleLength.Location = new System.Drawing.Point(966, 126);
             this.rd_textBox_SearchTitleLength.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_textBox_SearchTitleLength.Name = "rd_textBox_SearchTitleLength";
-            this.rd_textBox_SearchTitleLength.Size = new System.Drawing.Size(51, 25);
-            this.rd_textBox_SearchTitleLength.TabIndex = 18;
+            this.rd_textBox_SearchTitleLength.Size = new System.Drawing.Size(45, 25);
+            this.rd_textBox_SearchTitleLength.TabIndex = 16;
             this.rd_textBox_SearchTitleLength.TextChanged += new System.EventHandler(this.rd_RenameSetting_TextChanged);
             this.rd_textBox_SearchTitleLength.KeyDown += new System.Windows.Forms.KeyEventHandler(this.rd_RenameInput_KeyDown);
             // 
@@ -557,21 +558,21 @@
             // 
             this.label17.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label17.AutoSize = true;
-            this.label17.Location = new System.Drawing.Point(817, 132);
+            this.label17.Location = new System.Drawing.Point(690, 130);
             this.label17.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(140, 18);
-            this.label17.TabIndex = 11;
+            this.label17.TabIndex = 13;
             this.label17.Text = "番号検索の後部：";
             // 
             // rd_textBox_SearchTitleLine
             // 
             this.rd_textBox_SearchTitleLine.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.rd_textBox_SearchTitleLine.Location = new System.Drawing.Point(977, 128);
+            this.rd_textBox_SearchTitleLine.Location = new System.Drawing.Point(835, 126);
             this.rd_textBox_SearchTitleLine.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_textBox_SearchTitleLine.Name = "rd_textBox_SearchTitleLine";
-            this.rd_textBox_SearchTitleLine.Size = new System.Drawing.Size(51, 25);
-            this.rd_textBox_SearchTitleLine.TabIndex = 12;
+            this.rd_textBox_SearchTitleLine.Size = new System.Drawing.Size(45, 25);
+            this.rd_textBox_SearchTitleLine.TabIndex = 14;
             this.rd_textBox_SearchTitleLine.TextChanged += new System.EventHandler(this.rd_RenameSetting_TextChanged);
             this.rd_textBox_SearchTitleLine.KeyDown += new System.Windows.Forms.KeyEventHandler(this.rd_RenameInput_KeyDown);
             // 
@@ -579,7 +580,7 @@
             // 
             this.rd_label_TotalNum.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.rd_label_TotalNum.AutoSize = true;
-            this.rd_label_TotalNum.Location = new System.Drawing.Point(30, 802);
+            this.rd_label_TotalNum.Location = new System.Drawing.Point(33, 815);
             this.rd_label_TotalNum.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.rd_label_TotalNum.Name = "rd_label_TotalNum";
             this.rd_label_TotalNum.Size = new System.Drawing.Size(87, 18);
@@ -594,9 +595,9 @@
             this.rd_comboBox_MergeWord.Location = new System.Drawing.Point(180, 158);
             this.rd_comboBox_MergeWord.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_comboBox_MergeWord.Name = "rd_comboBox_MergeWord";
-            this.rd_comboBox_MergeWord.Size = new System.Drawing.Size(359, 26);
+            this.rd_comboBox_MergeWord.Size = new System.Drawing.Size(580, 26);
             this.rd_comboBox_MergeWord.Sorted = true;
-            this.rd_comboBox_MergeWord.TabIndex = 14;
+            this.rd_comboBox_MergeWord.TabIndex = 18;
             this.rd_comboBox_MergeWord.DropDown += new System.EventHandler(this.rd_comboBox_MergeWord_DropDown);
             this.rd_comboBox_MergeWord.TextChanged += new System.EventHandler(this.rd_RenameSetting_TextChanged);
             this.rd_comboBox_MergeWord.KeyDown += new System.Windows.Forms.KeyEventHandler(this.rd_RenameInput_KeyDown);
@@ -605,31 +606,31 @@
             // 
             this.label10.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(552, 162);
+            this.label10.Location = new System.Drawing.Point(448, 130);
             this.label10.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(121, 18);
-            this.label10.TabIndex = 15;
-            this.label10.Text = "番号後に追加：";
+            this.label10.Size = new System.Drawing.Size(123, 18);
+            this.label10.TabIndex = 11;
+            this.label10.Text = "サフィックス：";
             // 
             // label9
             // 
             this.label9.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(552, 132);
+            this.label9.Location = new System.Drawing.Point(189, 130);
             this.label9.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(121, 18);
+            this.label9.Size = new System.Drawing.Size(140, 18);
             this.label9.TabIndex = 9;
-            this.label9.Text = "番号前に追加：";
+            this.label9.Text = "プレフィックス：";
             // 
             // rd_textBox_AddTitlePreWord
             // 
             this.rd_textBox_AddTitlePreWord.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.rd_textBox_AddTitlePreWord.Location = new System.Drawing.Point(697, 128);
+            this.rd_textBox_AddTitlePreWord.Location = new System.Drawing.Point(334, 126);
             this.rd_textBox_AddTitlePreWord.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_textBox_AddTitlePreWord.Name = "rd_textBox_AddTitlePreWord";
-            this.rd_textBox_AddTitlePreWord.Size = new System.Drawing.Size(117, 25);
+            this.rd_textBox_AddTitlePreWord.Size = new System.Drawing.Size(100, 25);
             this.rd_textBox_AddTitlePreWord.TabIndex = 10;
             this.rd_textBox_AddTitlePreWord.TextChanged += new System.EventHandler(this.rd_RenameSetting_TextChanged);
             this.rd_textBox_AddTitlePreWord.KeyDown += new System.Windows.Forms.KeyEventHandler(this.rd_RenameInput_KeyDown);
@@ -665,7 +666,7 @@
             this.label_MergeWord.Margin = new System.Windows.Forms.Padding(5, 0, 5, 0);
             this.label_MergeWord.Name = "label_MergeWord";
             this.label_MergeWord.Size = new System.Drawing.Size(89, 18);
-            this.label_MergeWord.TabIndex = 13;
+            this.label_MergeWord.TabIndex = 17;
             this.label_MergeWord.Text = "結合文字：";
             // 
             // rd_button_Listup_Item
@@ -722,10 +723,10 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.rd_listView_Target.HideSelection = false;
-            this.rd_listView_Target.Location = new System.Drawing.Point(33, 226);
+            this.rd_listView_Target.Location = new System.Drawing.Point(33, 198);
             this.rd_listView_Target.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.rd_listView_Target.Name = "rd_listView_Target";
-            this.rd_listView_Target.Size = new System.Drawing.Size(994, 570);
+            this.rd_listView_Target.Size = new System.Drawing.Size(994, 598);
             this.rd_listView_Target.TabIndex = 20;
             this.rd_listView_Target.UseCompatibleStateImageBehavior = false;
             this.rd_listView_Target.SelectedIndexChanged += new System.EventHandler(this.rd_listView_Rename_SelectedIndexChanged);

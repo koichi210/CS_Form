@@ -186,7 +186,7 @@ namespace FileArranger
             toolTip.SetToolTip(rd_textBox_SearchTitleLength, "探し始めた位置から何文字を番号として読むか(中の数字だけを使う)。空欄なら末尾まで。数字が無ければ1になる");
             toolTip.SetToolTip(rd_comboBox_AddTitlePostWord, "番号の後ろに付ける文字列。設定値保存の時に、今の値がプルダウンの履歴に追加される");
             toolTip.SetToolTip(rd_checkBox_FileOpen, "オンの時、一覧をダブルクリックするとフォルダではなく、中の先頭ファイル(サブフォルダも含めて最初に見つかったもの)を開く");
-            toolTip.SetToolTip(rd_button_RenameDir, "選択したフォルダを「結合文字+番号前に追加+番号(2桁以上にゼロ埋め)+番号後に追加」にリネームする。同名があれば末尾に「_Cnt番号_日時」を付ける。各入力欄でCtrl+Enterでも実行");
+            toolTip.SetToolTip(rd_button_RenameDir, "選択したフォルダを「結合文字+プレフィックス+番号(2桁以上にゼロ埋め)+サフィックス」にリネームする。同名があれば末尾に「_Cnt番号_日時」を付ける。各入力欄でCtrl+Enterでも実行");
             toolTip.SetToolTip(rd_button_RenameDirRestore, "直前のリネームを元に戻す。" + restoreTip);
 
             // SortFileName
