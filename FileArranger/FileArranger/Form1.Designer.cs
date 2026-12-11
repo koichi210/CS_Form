@@ -46,7 +46,7 @@
             this.md_label_TotalNum = new System.Windows.Forms.Label();
             this.md_button_Delete = new System.Windows.Forms.Button();
             this.md_button_MoveSubDir = new System.Windows.Forms.Button();
-            this.md_listBox_Listup = new System.Windows.Forms.ListBox();
+            this.md_listBox_Listup = new StandardTemplate.ListBoxEx();
             this.md_button_Listup = new System.Windows.Forms.Button();
             this.md_textBox_SourceDir = new StandardTemplate.TextBoxEx();
             this.label2 = new System.Windows.Forms.Label();
@@ -78,7 +78,7 @@
             this.label4 = new System.Windows.Forms.Label();
             this.tab_SortFileRename = new System.Windows.Forms.TabPage();
             this.label23 = new System.Windows.Forms.Label();
-            this.sf_listBox_Target = new System.Windows.Forms.ListBox();
+            this.sf_listBox_Target = new StandardTemplate.ListBoxEx();
             this.sf_label_SelectNum = new System.Windows.Forms.Label();
             this.sf_label_TotalNum = new System.Windows.Forms.Label();
             this.sf_button_Listup = new System.Windows.Forms.Button();
@@ -88,7 +88,7 @@
             this.label16 = new System.Windows.Forms.Label();
             this.tab_MoveFile = new System.Windows.Forms.TabPage();
             this.label24 = new System.Windows.Forms.Label();
-            this.mf_listBox_Target = new System.Windows.Forms.ListBox();
+            this.mf_listBox_Target = new StandardTemplate.ListBoxEx();
             this.label26 = new System.Windows.Forms.Label();
             this.mf_textBox_TargetDir = new StandardTemplate.TextBoxEx();
             this.mf_label_SelectNum = new System.Windows.Forms.Label();
@@ -1404,7 +1404,7 @@
         public System.Windows.Forms.Label label2;
         public System.Windows.Forms.Label label1;
         public System.Windows.Forms.Button md_button_Listup;
-        public System.Windows.Forms.ListBox md_listBox_Listup;
+        public StandardTemplate.ListBoxEx md_listBox_Listup;
         public System.Windows.Forms.Button rd_button_Listup_Target;
         public System.Windows.Forms.Label label4;
         public System.Windows.Forms.Button pf_button_CreateFolderAndMoveFile;
@@ -1464,8 +1464,8 @@
         public System.Windows.Forms.Button mf_button_Listup;
         public StandardTemplate.TextBoxEx mf_textBox_SourceDir;
         public System.Windows.Forms.Button mf_button_MoveFile;
-        public System.Windows.Forms.ListBox mf_listBox_Target;
-        public System.Windows.Forms.ListBox sf_listBox_Target;
+        public StandardTemplate.ListBoxEx mf_listBox_Target;
+        public StandardTemplate.ListBoxEx sf_listBox_Target;
         private System.ComponentModel.BackgroundWorker bgWorkerMove;
         public System.Windows.Forms.ProgressBar progressBar;
         public System.Windows.Forms.Label label12;

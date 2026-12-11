@@ -37,7 +37,7 @@
             this.checkBox_Target_SelectFile = new System.Windows.Forms.CheckBox();
             this.radioButton_Target_Dir = new System.Windows.Forms.RadioButton();
             this.radioButton_Target_File = new System.Windows.Forms.RadioButton();
-            this.listBox = new System.Windows.Forms.ListBox();
+            this.listBox = new StandardTemplate.ListBoxEx();
             this.button_Execute = new System.Windows.Forms.Button();
             this.button_Restore = new System.Windows.Forms.Button();
             this.radioButton_ChangeNumber = new System.Windows.Forms.RadioButton();
@@ -708,7 +708,7 @@
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.RadioButton radioButton_Target_Dir;
         private System.Windows.Forms.RadioButton radioButton_Target_File;
-        private System.Windows.Forms.ListBox listBox;
+        private StandardTemplate.ListBoxEx listBox;
         private System.Windows.Forms.Button button_Execute;
         private System.Windows.Forms.Button button_Restore;
         private System.Windows.Forms.RadioButton radioButton_ChangeNumber;

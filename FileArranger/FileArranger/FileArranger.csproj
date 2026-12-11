@@ -115,6 +115,9 @@
     <Compile Include="..\..\_Common\DataFolderChooser.cs">
       <Link>DataFolderChooser.cs</Link>
     </Compile>
+    <Compile Include="..\..\_Common\ListBoxEx.cs">
+      <Link>ListBoxEx.cs</Link>
+    </Compile>
     <Compile Include="..\..\_Common\ComboBoxEx.cs">
       <Link>ComboBoxEx.cs</Link>
     </Compile>
