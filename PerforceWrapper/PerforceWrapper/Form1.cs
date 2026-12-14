@@ -496,23 +496,31 @@ namespace PerforceWrapper
 
             try
             {
-                ExecuteForeground(pf, pf.CreateCommandDefined(command));
-            }
-            catch (Exception ex) when (ex is InvalidOperationException || ex is Win32Exception)
-            {
-                // ログインの失敗(InvalidOperationException)や、p4が見つからない(Win32Exception)
-                MessageBox.Show("コマンドの実行に失敗しました" + Environment.NewLine + ex.Message);
-                return;
-            }
+                try
+                {
+                    ExecuteForeground(pf, pf.CreateCommandDefined(command));
+                }
+                catch (Exception ex) when (ex is InvalidOperationException || ex is Win32Exception)
+                {
+                    // ログインの失敗(InvalidOperationException)や、p4が見つからない(Win32Exception)
+                    MessageBox.Show("コマンドの実行に失敗しました" + Environment.NewLine + ex.Message);
+                    return;
+                }
 
-            // 比較結果検証
-            if (new FileInfo(diffFile).Length > 0)
-            {
-                MessageBox.Show("差分があります", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                // 比較結果検証
+                if (new FileInfo(diffFile).Length > 0)
+                {
+                    MessageBox.Show("差分があります", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+                else
+                {
+                    MessageBox.Show("差分はありません");
+                }
             }
-            else
+            finally
             {
-                MessageBox.Show("差分はありません");
+                // 比較結果の一時ファイルは検証が終わったら消す（temp に残さない）
+                try { File.Delete(diffFile); } catch (IOException) { } catch (UnauthorizedAccessException) { }
             }
         }
 
