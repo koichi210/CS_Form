@@ -9,6 +9,7 @@ namespace DrawImage
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.DrawImage;
         }
 
         private void button_DrawLine_Click(object sender, EventArgs e)

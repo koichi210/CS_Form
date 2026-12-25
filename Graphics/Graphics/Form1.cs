@@ -12,6 +12,7 @@ namespace Graphics
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Graphics;
         }
 
         private void buttonLineGraph_Click(object sender, EventArgs e)

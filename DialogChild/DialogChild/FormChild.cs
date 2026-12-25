@@ -7,6 +7,7 @@ namespace DialogChild
         public FormChild()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.DialogChild;
         }
     }
 }

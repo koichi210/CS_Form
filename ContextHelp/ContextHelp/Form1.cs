@@ -10,6 +10,7 @@ namespace ContextHelp
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.ContextHelp;
         }
 
         private void Form1_Load(object sender, EventArgs e)

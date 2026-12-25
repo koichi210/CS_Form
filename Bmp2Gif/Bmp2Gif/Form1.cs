@@ -8,6 +8,7 @@ namespace Bmp2Gif
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Bmp2Gif;
 
             InitializePlaceholders();
             InitializeToolTips();

@@ -10,6 +10,7 @@ namespace Thumbnail
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Thumbnail;
             InitializePlaceholders();
             textBox_FilePath.Text = @"D:\sample.png";
         }

@@ -67,5 +67,17 @@ namespace CaptureWindow.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon CaptureWindow
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("CaptureWindow", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

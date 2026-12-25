@@ -7,6 +7,7 @@ namespace MoveDialog
         public FormChild()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.MoveDialog;
         }
     }
 }

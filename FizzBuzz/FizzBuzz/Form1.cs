@@ -8,6 +8,7 @@ namespace FizzBuzz
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.FizzBuzz;
             InitializePlaceholders();
             InitializeToolTips();
             textBox_Number.Text = "100";

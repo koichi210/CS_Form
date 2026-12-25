@@ -58,6 +58,7 @@ namespace FiddleAroundString
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.FiddleAroundString;
 
             InitializePlaceholders();
         }

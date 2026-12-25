@@ -10,6 +10,7 @@ namespace Rotation
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Rotation;
 
             InitializePlaceholders();
             InitializeToolTips();

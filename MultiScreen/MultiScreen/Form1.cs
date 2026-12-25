@@ -13,6 +13,7 @@ namespace MultiScreen
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.MultiScreen;
 
             InitializePlaceholders();
             InitializeToolTips();

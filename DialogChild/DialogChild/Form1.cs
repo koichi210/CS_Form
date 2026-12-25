@@ -11,6 +11,7 @@ namespace DialogChild
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.DialogChild;
             InitializeToolTips();
 
             // 子ウィンドウの「幅・高さ」の設定上限は画面サイズとする

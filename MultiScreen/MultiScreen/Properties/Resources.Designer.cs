@@ -67,5 +67,17 @@ namespace MultiScreen.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon MultiScreen
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("MultiScreen", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

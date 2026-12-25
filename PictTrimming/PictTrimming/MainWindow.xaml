@@ -1,6 +1,7 @@
 ﻿<Window x:Class="PictTrimming.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="PictTrimming.ico"
         Title="PictTrimming" Height="379" Width="459">
     <Grid>
         <Label Content="フォルダパス" Height="28" HorizontalAlignment="Left" Margin="20,10,0,0" Name="label1" VerticalAlignment="Top" />

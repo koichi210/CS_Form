@@ -8,6 +8,7 @@ namespace Dialog
         public FormStatic()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Dialog;
         }
     }
 }

@@ -21,6 +21,7 @@ namespace CaptureWindow
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.CaptureWindow;
 
             InitializePlaceholders();
             InitializeToolTips();

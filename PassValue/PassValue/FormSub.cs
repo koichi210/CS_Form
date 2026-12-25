@@ -15,6 +15,7 @@ namespace PassValue
         public FormSub()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.PassValue;
             InitializeToolTips();
         }
 

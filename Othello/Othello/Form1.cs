@@ -62,6 +62,7 @@ namespace Othello
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Othello;
             InitializeToolTips();
 
             // 初期デザインのサイズを下限にする(C++版のWIN_MIN_SIZE相当)。

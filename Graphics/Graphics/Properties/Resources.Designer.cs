@@ -67,5 +67,17 @@ namespace Graphics.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon Graphics
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("Graphics", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

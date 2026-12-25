@@ -67,5 +67,17 @@ namespace FiddleAroundString.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon FiddleAroundString
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("FiddleAroundString", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

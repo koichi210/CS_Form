@@ -39,6 +39,7 @@ namespace WebCamera
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.WebCamera;
             InitializeToolTips();
             UpdateButtons();
         }

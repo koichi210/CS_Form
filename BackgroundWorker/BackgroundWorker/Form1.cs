@@ -10,6 +10,7 @@ namespace BackgroundWorker
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.BackgroundWorker;
         }
 
         private void buttonStart_Click(object sender, EventArgs e)

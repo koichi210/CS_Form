@@ -1,6 +1,7 @@
 ﻿<Window x:Class="PlantUML.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="PlantUML.ico"
         Title="MainWindow" Height="217" Width="731">
     <Grid>
         <Label Content="PlantUMLでシーケンス図を作成する" Height="28" HorizontalAlignment="Left" Name="label1" VerticalAlignment="Top" Margin="12,12,0,0" />

@@ -8,6 +8,7 @@ namespace Encryption
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Encryption;
 
             InitializePlaceholders();
             InitializeToolTips();

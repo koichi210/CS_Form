@@ -67,5 +67,17 @@ namespace DialogChild.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon DialogChild
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("DialogChild", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

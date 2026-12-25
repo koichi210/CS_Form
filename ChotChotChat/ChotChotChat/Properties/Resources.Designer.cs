@@ -67,5 +67,17 @@ namespace ChotChotChat.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon ChotChotChat
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("ChotChotChat", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

@@ -67,5 +67,17 @@ namespace DropDown.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon DropDown
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("DropDown", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

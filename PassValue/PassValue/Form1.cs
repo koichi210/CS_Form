@@ -8,6 +8,7 @@ namespace PassValue
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.PassValue;
         }
 
         private void button_Click_PopupWindow(object sender, EventArgs e)

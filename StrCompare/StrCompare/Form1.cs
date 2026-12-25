@@ -8,6 +8,7 @@ namespace StrCompare
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.StrCompare;
             InitializePlaceholders();
             InitializeToolTips();
             textBoxSource.Text = "SampleString";

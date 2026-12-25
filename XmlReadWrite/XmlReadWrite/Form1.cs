@@ -10,6 +10,7 @@ namespace XmlReadWrite
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.XmlReadWrite;
             InitializePlaceholders();
             InitializeToolTips();
             textBox_FileName.Text = @"Sample.xml";

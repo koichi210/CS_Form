@@ -8,6 +8,7 @@ namespace TabControl
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.TabControl;
         }
 
         private void button1_Click(object sender, EventArgs e)

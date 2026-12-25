@@ -15,6 +15,7 @@ namespace Dialog
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.Dialog;
 
             _buttonDynamic.Click += buttonDynamic_Click;
             this.Controls.Add(_buttonDynamic);

@@ -51,6 +51,7 @@ namespace ClassList
         public Form1()
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.ClassList;
 
             InitializePlaceholders();
             InitializeToolTips();

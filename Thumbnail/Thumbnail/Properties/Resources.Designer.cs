@@ -67,5 +67,17 @@ namespace Thumbnail.Properties
                 resourceCulture = value;
             }
         }
+
+        /// <summary>
+        ///   (アイコン) に類似した型 System.Drawing.Icon のローカライズされたリソースを検索します。
+        /// </summary>
+        internal static System.Drawing.Icon Thumbnail
+        {
+            get
+            {
+                object obj = ResourceManager.GetObject("Thumbnail", resourceCulture);
+                return ((System.Drawing.Icon)(obj));
+            }
+        }
     }
 }

@@ -8,6 +8,7 @@ namespace MultiScreen
         public ChildDlg(string buttonName)
         {
             InitializeComponent();
+            this.Icon = Properties.Resources.MultiScreen;
 
             ChildDlg_button.Text = buttonName;
         }
